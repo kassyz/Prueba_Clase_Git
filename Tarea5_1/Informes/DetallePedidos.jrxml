@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="DetallePedidos" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="65070c80-3650-434d-983a-796347c83fd8">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT id_pedido, id_articulo, precio, unidades,
+(precio * unidades) AS total_2
+FROM detalle_pedidos
+ORDER BY id_pedido;]]>
+	</queryString>
+	<field name="id_pedido" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="id_articulo" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="precio" class="java.math.BigDecimal">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="unidades" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="total_2" class="java.math.BigDecimal"/>
+	<variable name="Total_1" class="java.math.BigDecimal">
+		<variableExpression><![CDATA[$F{precio}.multiply(java.math.BigDecimal.valueOf($F{unidades}))]]></variableExpression>
+	</variable>
+	<variable name="precio_1" class="java.math.BigDecimal" calculation="Average">
+		<variableExpression><![CDATA[$F{precio}]]></variableExpression>
+	</variable>
+	<variable name="unidades_1" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{unidades}]]></variableExpression>
+	</variable>
+	<variable name="total_2_1" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_2}]]></variableExpression>
+	</variable>
+	<variable name="total_2_2" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_2}]]></variableExpression>
+	</variable>
+	<variable name="total_2_3" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{total_2}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="50" splitType="Stretch">
+			<staticText>
+				<reportElement x="163" y="16" width="240" height="34" uuid="79401691-472d-42f2-b355-f3a1c4af75a8"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DETALLE DE PEDIDOS]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="33" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="27" y="0" width="64" height="20" uuid="ade45598-83f7-4c8d-954b-051124d93eb3"/>
+				<text><![CDATA[PEDIDO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="91" y="0" width="56" height="20" uuid="59e5bd74-9a88-42e6-8055-b5a534bc4ea2"/>
+				<text><![CDATA[ARTÍCULO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="174" y="0" width="63" height="20" uuid="ffcbc060-7c3f-4e00-8e7f-2ed469f0dfb5"/>
+				<text><![CDATA[PRECIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="256" y="0" width="100" height="20" uuid="4faaf630-7172-43a4-be7f-37a52c3de7c5"/>
+				<text><![CDATA[UNIDADES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="371" y="0" width="66" height="20" uuid="f9611f68-fe0a-4f3b-9d0f-0b57aee899b0"/>
+				<text><![CDATA[TOTAL_1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="455" y="0" width="100" height="20" uuid="5585e55e-9e8c-4f1b-870c-0d13646e9801"/>
+				<text><![CDATA[TOTAL_2]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="25" splitType="Stretch">
+			<textField>
+				<reportElement x="27" y="0" width="64" height="20" uuid="0a0ea405-4bf2-4056-9cfb-a443d88d0f62"/>
+				<textFieldExpression><![CDATA[$F{id_pedido}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="91" y="0" width="56" height="20" uuid="68303b23-0095-46c0-a0ac-e90e79eed85f"/>
+				<textFieldExpression><![CDATA[$F{id_articulo}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="174" y="0" width="63" height="20" uuid="346c8a12-2037-4adf-a086-62919c3066f0"/>
+				<textFieldExpression><![CDATA[$F{precio}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0">
+				<reportElement x="256" y="0" width="100" height="20" uuid="8a85bbdf-dd32-4c48-917d-2c33149a660e"/>
+				<textFieldExpression><![CDATA[$F{unidades}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="371" y="0" width="66" height="20" uuid="2499d1b4-6c03-4359-8050-9c4a4b29c146"/>
+				<textFieldExpression><![CDATA[$V{Total_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="455" y="0" width="100" height="20" uuid="483b0011-ca46-4c4f-9261-52e3dec839c2"/>
+				<textFieldExpression><![CDATA[$F{total_2}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<textField>
+				<reportElement x="455" y="5" width="100" height="20" uuid="f8592c4c-d1e0-409c-97e4-26270565b4eb"/>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="80" splitType="Stretch">
+			<staticText>
+				<reportElement x="356" y="14" width="99" height="20" uuid="ce804600-d198-4a9d-846e-c58789c0260d"/>
+				<text><![CDATA[PRECIO MEDIO]]></text>
+			</staticText>
+			<textField pattern="#,##0">
+				<reportElement x="455" y="34" width="100" height="20" uuid="eb543b05-4ad7-4484-add0-ec9ec4b9bf9c"/>
+				<textFieldExpression><![CDATA[$V{unidades_1}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="356" y="34" width="99" height="20" uuid="6b7871f7-2a07-4832-ab55-2d65c5dd8015"/>
+				<text><![CDATA[UNIDADES TOTALES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="356" y="54" width="99" height="20" uuid="854e2a2e-10e1-4e8a-81fe-e50a21ab8e98"/>
+				<text><![CDATA[IMPORTE TOTAL]]></text>
+			</staticText>
+			<textField pattern="#,##0.00">
+				<reportElement x="455" y="14" width="100" height="20" uuid="3cdb2413-edbd-46f3-a6a1-1ec4338c8155"/>
+				<textFieldExpression><![CDATA[$V{precio_1}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="455" y="54" width="100" height="20" uuid="839ecfa9-8016-4ce7-80f4-6c387d2187ab"/>
+				<textFieldExpression><![CDATA[$V{total_2_1}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
